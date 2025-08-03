@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profit Overflow</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --cream: #f6f1e7;
+        --sage: #b7d3c1;
+        --teal: #8ab4b8;
+        --golden: #d4af37;
+        --navy: #2c3e50;
+        --white: #ffffff;
+        --accent-dark: #6b8e92;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        line-height: 1.6;
+        color: var(--navy);
+        background: var(--white);
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        /* border-radius: 0 0 40px 40px; */
+        align-items: center;
+        background: rgba(245, 242, 240, 0.95);
+        backdrop-filter: blur(20px);
+        z-index: 1000;
+        padding: 20px 0;
+        transition: all 0.3s ease;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--teal);
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo::before {
+        content: "";
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(45deg, var(--golden) 0%, var(--teal) 100%);
+        border-radius: 50%;
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .logo::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        background: var(--cream);
+        border-radius: 50% 0 50% 50%;
+        transform: translateY(-50%) rotate(45deg);
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 40px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--navy);
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--teal);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--golden);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        clip-path: ellipse(100% 80% at 50% 20%);
+      }
+
+      .hero .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .hero-banner img {
+        width: 700px;
+        height: 700px;
+        object-fit: cover;
+        background-size: cover;
+        box-shadow: inset 0 0 0 12px var(--white);
+        background: var(--cream);
+        animation: profile_animate 8s ease-in-out infinite 1s;
+        border-radius: 50%; /* optional: for a circular photo */
+      }
+
+      /* Define the animation */
+      @keyframes profile_animate {
+        0% {
+          border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+        50% {
+          border-radius: 30% 60% 70% 40% / 50% 60% 30%;
+        }
+        100% {
+          border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+      }
+
+      .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--cream) 0%,
+          var(--sage) 40%,
+          var(--teal) 80%,
+          var(--accent-dark) 100%
+        );
+        opacity: 0.9;
+      }
+
+      .hero-pattern {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60%;
+        height: 100%;
+        background-image: radial-gradient(
+            circle at 30% 20%,
+            var(--golden) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            45deg,
+            transparent 40%,
+            rgba(138, 180, 184, 0.15) 50%,
+            transparent 60%
+          );
+        background-size: 40px 40px, 200px 200px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(2deg);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 300;
+        margin-bottom: 20px;
+        color: var(--navy);
+        line-height: 1.2;
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        color: var(--navy);
+        margin-bottom: 30px;
+        font-style: bold;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        color: var(--navy);
+        opacity: 0.8;
+      }
+
+      .quote {
+        font-style: normal;
+        font-size: 1.1rem;
+        color: var(--navy);
+        margin: 2rem 0;
+        padding-left: 20px;
+        border-left: 3px solid var(--golden);
+      }
+
+      .benefits-list {
+        display: flex;
+        gap: 0;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+      }
+
+      .benefit-item {
+        background: rgba(255, 255, 255, 0.4);
+        padding: 10px 25px;
+        font-weight: 200;
+        font-size: 10pt;
+        color: var(--navy);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        clip-path: polygon(90% 0%, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
+      }
+
+      .benefit-item::before {
+        content: "✔️";
+        margin-right: 5px;
+        color: var(--golden);
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 15px 40px;
+        background: var(--golden);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+        background: var(--navy);
+      }
+
+      /* Problem Section */
+      .problem-section {
+        padding: 120px 0;
+        background: var(--white);
+      }
+
+      .problem-section .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .problem-content {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: start;
+      }
+
+      .problem-content h2 {
+        margin-bottom: 30px;
+        color: var(--navy);
+        text-align: start;
+      }
+
+      .problem-list {
+        list-style: none;
+        margin: 40px 0;
+        text-align: left;
+      }
+
+      .problem-list li {
+        padding: 10px 0;
+        font-size: 1.1rem;
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .problem-list li::before {
+        content: "✕";
+        position: absolute;
+        left: 0;
+        color: #e74c3c;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .solution-quote {
+        /* background: var(--sage); */
+        padding: 0px;
+        border-radius: 15px;
+        margin: 20px 0;
+        font-size: 1.3rem;
+        font-style: normal;
+        color: var(--navy);
+        text-align: start;
+        /* border-left: 5px solid var(--golden); */
+      }
+      .features {
+        padding: 120px 0;
+        background: var(--white);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 3rem;
+        color: var(--navy);
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .features .section-title {
+        text-align: start;
+        font-size: 3rem;
+        color: var(--navy);
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: var(--golden);
+      }
+
+      .features .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 0%;
+        transform: translateX(0%);
+        width: 80px;
+        height: 3px;
+        background: var(--golden);
+      }
+
+      .problem-content .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 0%;
+        transform: translateX(0%);
+        width: 80px;
+        height: 3px;
+        background: var(--golden);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        margin-top: 80px;
+      }
+
+      .feature-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: start;
+        margin-bottom: 120px;
+        display: flex;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .feature-card {
+        background: var(--cream);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(124, 188, 201, 0.1),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .feature-card:hover::before {
+        left: 100%;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(44, 62, 80, 0.1);
+      }
+
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--teal);
+        border-radius: 50%;
+        margin: 0 auto 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--white);
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--navy);
+      }
+
+      .feature-card p {
+        color: var(--navy);
+        opacity: 0.8;
+        /* clip-path: polygon(0% 0%, 90% 0, 100% 50%, 90% 100%, 0 100%); */
+      }
+
+      .highlight {
+        font-weight: bold;
+      }
+
+      .highlight:hover {
+        color: var(--golden);
+        border: 1px solid var(--golden);
+        padding: 2px 4px;
+        border-radius: 4px;
+      }
+
+      /* How It Works Section */
+      .how-it-works {
+        padding: 120px 0;
+        background: var(--cream);
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        margin-top: 80px;
+        flex-wrap: nowrap;
+        }
+
+        .step-card {
+        background: var(--sage);
+        padding: 20px;
+        font-style: normal;
+        color: var(--navy);
+        position: relative;
+        z-index: 1;
+        margin-left: -40px;
+        clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        }
+
+        .step-card:hover {
+        box-shadow: 0 20px 40px rgba(44, 62, 80, 0.3) !important;
+        color: #d4af37 !important;
+        z-index: 100 !important;
+        transform: translateY(-2px);
+        }
+
+        .step-card:first-child {
+        margin-left: 0;
+        clip-path: polygon(0% 0%, 89% 0, 100% 50%, 89% 100%, 0 100%);
+        border-radius: 10px 0 0 10px;
+        z-index: 3;
+        }
+
+        .step-card:nth-child(2) {
+        z-index: 2;
+        }
+
+        .step-card:last-child {
+        clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%, 10% 50%);
+        border-radius: 0 10px 10px 0;
+        z-index: 1;
+        }
+
+        /* Ensure hover works regardless of fade-in class */
+        .step-card.fade-in:hover {
+        box-shadow: 0 20px 40px rgba(44, 62, 80, 0.3) !important;
+        color: #d4af37 !important;
+        z-index: 100 !important;
+        transform: translateY(-4px);
+        }
+
+      .step-card .step-quote {
+        background: var(--sage);
+        padding: 40px;
+        font-style: normal;
+        color: var(--navy);
+        margin-top: 20px;
+      }
+
+      .step-number {
+        width: 80px;
+        height: 80px;
+        background: var(--teal);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: bold;
+        margin: auto;
+      }
+
+      .step-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--navy);
+        margin: auto;
+        text-align: center;
+      }
+
+      .step-quote {
+        background: var(--sage);
+        padding: 20px;
+        font-style: normal;
+        margin-top: 20px;
+        color: var(--navy);
+        clip-path: polygon(0% 0%, 90% 0, 100% 50%, 90% 100%, 0 100%);
+      }
+
+      .gallery {
+        padding: 120px 0;
+        background: linear-gradient(135deg, var(--sage) 0%, var(--teal) 100%);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 80px;
+      }
+
+      .gallery-item {
+        aspect-ratio: 4/3;
+        background: var(--cream);
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background-image: linear-gradient(
+            45deg,
+            var(--teal) 1px,
+            transparent 1px
+          ),
+          linear-gradient(-45deg, var(--sage) 1px, transparent 1px);
+        background-size: 20px 20px;
+        background-position: 0 0, 10px 10px;
+        cursor: pointer;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Comparison Section */
+      .comparison {
+        padding: 120px 0;
+        background: var(--white);
+      }
+
+      .comparison-table {
+        max-width: 1000px;
+        margin: 80px auto 0;
+        background: var(--cream);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .comparison-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        background: var(--teal);
+        color: var(--white);
+        font-weight: bold;
+        text-align: center;
+        padding: 20px 0;
+      }
+
+      .comparison-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        border-bottom: 1px solid rgba(138, 180, 184, 0.2);
+      }
+
+      .comparison-row:last-child {
+        border-bottom: none;
+      }
+
+      .comparison-cell {
+        padding: 20px;
+        text-align: start;
+      }
+
+      .comparison-cell:nth-child(2) {
+        background-color: var(--white);
+      }
+
+      .comparison-cell:nth-child(2)::before {
+        content: "✕";
+        margin-right: 10px;
+        color: #e74c3c;
+      }
+
+      .comparison-cell:first-child {
+        background: var(--white);
+        font-weight: bold;
+        text-align: left;
+      }
+
+      .comparison-cell:last-child {
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--navy);
+        font-weight: 500;
+      }
+
+      .comparison-cell:last-child::before {
+        content: "✔️";
+        margin-right: 10px;
+        color: var(--golden);
+      }
+      .contact {
+        padding: 120px 0;
+        background: var(--accent-dark);
+        color: var(--white);
+      }
+
+      .contact .section-title {
+        color: var(--white);
+      }
+
+      .contact-form {
+        max-width: 600px;
+        margin: 80px auto 0;
+      }
+
+      .form-group {
+        margin-bottom: 30px;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 15px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid transparent;
+        border-radius: 10px;
+        color: var(--white);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--golden);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: var(--golden);
+        color: var(--white);
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .submit-btn:hover {
+        background: var(--teal);
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--cream);
+        padding: 40px 0;
+        text-align: center;
+        color: var(--navy);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .steps-grid {
+          flex-direction: column;
+        }
+
+        .step-card {
+          margin-left: 0;
+          clip-path: none;
+          border-radius: 10px;
+        }
+        .header {
+          position: fixed;
+          width: 100%;
+          border-radius: 0px;
+        }
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          height: auto;
+          padding-top: 100px;
+          clip-path: none;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+          text-align: start;
+          width: 90%;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .hero .container {
+          flex-direction: column-reverse;
+          align-items: start;
+          justify-content: center;
+          gap: 20px;
+
+          /* width: 100%; */
+        }
+
+        .hero-banner img {
+          width: 100%;
+          height: auto;
+          max-width: 500px;
+        }
+
+        .hero-content {
+          max-width: 100%;
+        }
+
+        .problem-section .container {
+          flex-direction: column;
+          align-items: center;
+          width: 90%;
+        }
+
+        .problem-section .hero-image img {
+          width: 100%;
+          height: auto;
+          max-width: 500px;
+          border-radius: 20px;
+        }
+
+        .problem-content {
+          text-align: center;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Scroll animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="#" class="logo">PROFIT OVERFLOW</a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#problem">Problems</a></li>
+          <li><a href="#services">Solutions</a></li>
+          <li><a href="#contact">Get Started</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-background"></div>
+      <div class="hero-pattern"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1>Stop Being Overlooked. Start Getting Chosen.</h1>
+          <div class="hero-subtitle">
+            Turn happy clients into 5-star reviews and top Google Maps
+            rankings—automatically.
+          </div>
+          <p>
+            No awkward asks. No chasing. Just results.<br />Curious to see how
+            fast your reviews, and your rankings, can grow?
+          </p>
+          <div class="quote">
+            "This isn't just software—it's your growth engine."
+          </div>
+          <div class="benefits-list">
+            <div class="benefit-item">Higher Google Rankings</div>
+            <div class="benefit-item">Effortless Lead Flow</div>
+            <div class="benefit-item">More Star Reviews</div>
+          </div>
+          <a href="#contact" class="cta-button"
+            >Text Us Now - See What's Possible</a
+          >
+        </div>
+        <div class="hero-banner fade-in">
+          <img src="images/hero1.png" alt="hero" />
+        </div>
+      </div>
+    </section>
+
+    <section class="problem-section" id="problem">
+      <div class="container">
+        <div class="hero-image fade-in">
+          <img
+            src="images/problem.jpg"
+            alt="hero"
+            style="
+              width: auto;
+              height: 500px;
+              object-fit: cover;
+              border-radius: 20px;
+            "
+          />
+        </div>
+        <div class="problem-content fade-in">
+          <h2 class="section-title" style="align-items: start">
+            Tired of being invisible online?
+          </h2>
+          <ul class="problem-list">
+            <li>Your business doesn't show up on Google Maps</li>
+            <li>Competitors who don't match your quality still outrank you</li>
+            <li>Marketing feels overwhelming and time-consuming</li>
+            <li>Asking for reviews feels awkward—or just doesn't happen</li>
+            <li>You're losing leads daily and don't even know about it</li>
+          </ul>
+          <div class="quote">
+            You've worked too hard to stay hidden. Let's fix that.
+          </div>
+          <a href="#contact" class="cta-button"
+            >Text Us Now - See What's Possible</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="services">
+      <div class="container">
+        <div class="feature-content fade-in">
+          <div>
+            <h2 class="section-title">
+              You deserve to be the first choice—not the forgotten one.
+            </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px">
+              We know how frustrating it is to pour your heart into your
+              business—only to be outranked by competitors who aren't as good as
+              you.
+            </p>
+            <p style="font-size: 1.1rem; margin-bottom: 30px">
+              You're not chasing five star fluff—you want real recognition. This
+              isn't about vanity metrics. You need a system that reflects your
+              true reputation and gets you seen by the right people.
+            </p>
+            <div class="quote">
+              <p></p>
+                Our clients see at least <b class="highlight">47% more reviews</b>—because we've built a
+                system around what Google actually rewards.
+              </p>
+            </div>
+            <p style="font-size: 1.1rem">
+              With review relevancy and volume being one of the top 3 local
+              ranking factors (and the #1 factor you can actually control), it's
+              no wonder our users reach the top of Google Maps, stay there, and
+              bring in more clients.
+            </p>
+          </div>
+          <div>
+            <img
+              src="images/hero.jpg"
+              alt="Image3"
+              style="
+                width: auto;
+                height: 500px;
+                object-fit: cover;
+                border-radius: 20px;
+              "
+            />
+          </div>
+        </div>
+
+        <div>
+          <h3
+            style="
+              text-align: center;
+              font-size: 2rem;
+              margin-bottom: 60px;
+              color: var(--teal);
+            "
+          >
+            What You Can Expect When It's Done Right
+          </h3>
+          <div class="features-grid">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">📱</div>
+              <h3>More Reviews With Zero Effort</h3>
+              <p>
+                Automated review requests via text messages (SMS), email, or QR
+                code ensure you never miss a chance. Your happy clients finally
+                speak up—24/7, even when you're with a client, with family, or
+                off the clock.
+              </p>
+            </div>
+            <div class="feature-card fade-in">
+              <div class="feature-icon">✨</div>
+              <h3>Your Brand, Your Platform</h3>
+              <p>
+                Custom-branded messaging and dashboard make you look polished
+                and professional at every touchpoint—so your online reputation
+                matches the high-level service you deliver.
+              </p>
+            </div>
+            <div class="feature-card fade-in">
+              <div class="feature-icon">🤖</div>
+              <h3>Smart Replies That Save Time</h3>
+              <p>
+                AI-generated review responses keep you engaged without wasting
+                hours typing—so you can reduce stress and focus on what matters
+                most.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <div class="container">
+        <h2 class="section-title fade-in">
+          How It Works: <br />
+          Our 5-Star Review to Revenue Method
+        </h2>
+        <div class="steps-grid">
+          <div class="step-card fade-in">
+            <div class="step-number">1</div>
+            <h3>Text Us To Get Started</h3>
+            <div class="step-quote">
+              No pressure, no commitment—just reach out. We'll show you how it
+              works and help you decide if it's a fit for your business.
+            </div>
+          </div>
+          <div class="step-card fade-in">
+            <div class="step-number">2</div>
+            <h3>Set It And Forget It</h3>
+            <div class="step-quote">
+              We automate your review flow using smart triggers (after booking,
+              payment, or visit), so you get consistent reviews—without the
+              follow-up stress.
+            </div>
+          </div>
+          <div class="step-card fade-in">
+            <div class="step-number">3</div>
+            <h3>Watch Your Business Grow</h3>
+            <div class="step-quote">
+              Your reviews climb, rankings rise, and new leads roll in—so you
+              enjoy top Google Maps visibility without ever having to chase it
+              again.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="container">
+          <h2 class="section-title fade-in">The Proof Is in the Numbers</h2>
+          <p
+            style="
+              text-align: center;
+              font-size: 1.2rem;
+              margin-bottom: 60px;
+              color: var(--white);
+            "
+          >
+            You don't need praise—you need proof.
+          </p>
+          <div class="gallery-grid">
+            <div
+              class="gallery-item fade-in"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 30px;
+              "
+            >
+              <div
+                style="
+                  font-size: 4rem;
+                  font-weight: bold;
+                  color: var(--golden);
+                  margin-bottom: 20px;
+                  font-family: sans-serif;
+                "
+              >
+                83%
+              </div>
+              <p style="color: var(--navy); font-weight: 500">
+                of consumers check Google reviews before choosing a local
+                business.
+              </p>
+            </div>
+            <div
+              class="gallery-item fade-in"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 30px;
+              "
+            >
+              <div
+                style="
+                  font-size: 4rem;
+                  font-weight: bold;
+                  color: var(--golden);
+                  margin-bottom: 20px;
+                  font-family: sans-serif;
+                "
+              >
+                10
+              </div>
+              <p style="color: var(--navy); font-weight: 500">
+                reviews can give your business a noticeable ranking boost
+              </p>
+            </div>
+            <div
+              class="gallery-item fade-in"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 30px;
+              "
+            >
+              <div
+                style="
+                  font-size: 4rem;
+                  font-weight: bold;
+                  color: var(--golden);
+                  margin-bottom: 20px;
+                  font-family: sans-serif;
+                "
+              >
+                #1
+              </div>
+              <p style="color: var(--navy); font-weight: 500">
+                Fresh reviews are among the top 3 local ranking factors—and the
+                #1 thing you can actually control.
+              </p>
+            </div>
+            <div
+              class="gallery-item fade-in"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 30px;
+              "
+            >
+              <div
+                style="
+                  font-size: 4rem;
+                  font-weight: bold;
+                  color: var(--golden);
+                  margin-bottom: 20px;
+                  font-family: sans-serif;
+                "
+              >
+                88%
+              </div>
+              <p style="color: var(--navy); font-weight: 500">
+                of buyers are more likely to choose businesses that respond to
+                reviews.
+              </p>
+            </div>
+          </div>
+          <p
+            style="
+              text-align: center;
+              margin-top: 40px;
+              font-style: normal;
+              color: var(--cream);
+            "
+          >
+            These aren't guesses. They're 2025 insights from BrightLocal and
+            leading SEO experts behind today's local search rankings.
+          </p>
+          <div style="text-align: center; margin-top: 40px">
+            <a href="#contact" class="cta-button">Text Us Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison">
+      <div class="container">
+        <h2 class="section-title fade-in">What Sets Us Apart</h2>
+        <div class="comparison-table fade-in">
+          <div class="comparison-header">
+            <div>Feature</div>
+            <div>What You'd Get Elsewhere</div>
+            <div>What You Get With Us</div>
+          </div>
+          <div class="comparison-row">
+            <div class="comparison-cell">Automated Review Requests</div>
+            <div class="comparison-cell">
+              Manual follow-ups that get forgotten or ignored.
+            </div>
+            <div class="comparison-cell">
+              Consistent SMS text, email, and QR code review triggers—built to
+              run 24/7 without chasing.
+            </div>
+          </div>
+          <div class="comparison-row">
+            <div class="comparison-cell">Custom Branding</div>
+            <div class="comparison-cell">
+              Generic templates that feel impersonal and off-brand.
+            </div>
+            <div class="comparison-cell">
+              Fully branded, customized messaging and dashboards that showcase
+              your professionalism.
+            </div>
+          </div>
+          <div class="comparison-row">
+            <div class="comparison-cell">Central Dashboard</div>
+            <div class="comparison-cell">
+              Logging in to 10+ platforms just to keep up.
+            </div>
+            <div class="comparison-cell">
+              One clean dashboard to manage all reviews quickly and confidently.
+            </div>
+          </div>
+          <div class="comparison-row">
+            <div class="comparison-cell">AI-Generated Replies</div>
+            <div class="comparison-cell">
+              No reply system or canned responses that sound robotic.
+            </div>
+            <div class="comparison-cell">
+              Smart, time-saving AI responses that keep you engaged—saving you
+              hours.
+            </div>
+          </div>
+          <div class="comparison-row">
+            <div class="comparison-cell">Website Widgets</div>
+            <div class="comparison-cell">
+              Static testimonials that feel outdated or fake.
+            </div>
+            <div class="comparison-cell">
+              Live review feeds that instantly build trust and convert visitors.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title fade-in">Ready to Stop Being Overlooked?</h2>
+        <p
+          style="
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--cream);
+          "
+        >
+          Text us now and we'll turn your reputation into results.
+        </p>
+        <form class="contact-form fade-in">
+          <div class="form-group">
+            <input type="text" placeholder="Your Business Name" required />
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Your Phone Number" required />
+          </div>
+          <div class="form-group">
+            <textarea
+              rows="4"
+              placeholder="Tell us about your business and current review challenges"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            Get Your Free Consultation
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Profit Overflow. SEO & Digital Marketing Excellence.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Fade in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Header scroll effect
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 100) {
+          header.style.background = "rgba(245, 242, 240, 0.98)";
+          header.style.boxShadow = "0 2px 20px rgba(0,0,0,0.1)";
+        } else {
+          header.style.background = "rgba(245, 242, 240, 0.95)";
+          header.style.boxShadow = "none";
+        }
+      });
+
+      // Form submission
+      document
+        .querySelector(".contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert(
+            "Thank you for your interest! We'll text you back within 15 minutes to show you exactly how this works for your business."
+          );
+          this.reset();
+        });
+    </script>
+  </body>
+</html>
